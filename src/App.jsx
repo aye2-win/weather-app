@@ -1,5 +1,16 @@
 import { useState } from "react";
-import { Container, Stack, TextField, Button, Typography } from "@mui/material";
+import {
+  Box,
+  Container,
+  Stack,
+  TextField,
+  Button,
+  Typography,
+  Card,
+  CardContent,
+  CircularProgress,
+} from "@mui/material";
+import CloudIcon from "@mui/icons-material/Cloud";
 
 function App() {
   const [city, setCity] = useState("");
@@ -19,7 +30,9 @@ function App() {
   const getWeather = async () => {
     if (!city.trim()) return;
 
-    const normalizedCity = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+    const normalizedCity =
+      city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+
     if (!latLonMap[normalizedCity]) {
       setError("City not supported");
       setTemp(null);
@@ -30,6 +43,7 @@ function App() {
     try {
       setLoading(true);
       setError("");
+
       const { lat, lon } = latLonMap[normalizedCity];
 
       const res = await fetch(
@@ -50,25 +64,63 @@ function App() {
     }
   };
 
-  return (
-    <Container maxWidth="xs">
-      <Stack spacing={3} mt={10}>
-        <Typography variant="h5" textAlign="center" fontWeight={600}>
-          Weather App
-        </Typography>
+  // temp → color
+  const iconColor = temp > 30 ? "#ff7043" : "#42a5f5";
 
-        <Stack direction="row" spacing={1}>
-          <TextField
-            size="small"
-            placeholder="Enter city"
-            fullWidth
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-          />
-          <Button variant="contained">Search</Button>
+  return (
+    <Box sx={{ minHeight: "100vh", background: "#f4f6f8", pt: 10 }}>
+      <Container maxWidth="xs">
+        <Stack spacing={3}>
+          <Typography variant="h5" textAlign="center" fontWeight={600}>
+            Weather App
+          </Typography>
+
+          <Stack direction="row" spacing={1}>
+            <TextField
+              size="small"
+              placeholder="Enter city"
+              fullWidth
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && getWeather()}
+            />
+            <Button variant="contained" onClick={getWeather} disabled={loading}>
+              Search
+            </Button>
+          </Stack>
+
+          {error && (
+            <Typography color="error" textAlign="center">
+              {error}
+            </Typography>
+          )}
+
+          <Box
+            sx={{
+              mt: 2,
+              minHeight: 140,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            {loading ? (
+              <CircularProgress size={28} />
+            ) : (
+              temp !== null && (
+                <Card sx={{ width: "100%", textAlign: "center" }}>
+                  <CardContent>
+                    <CloudIcon sx={{ fontSize: 50, color: iconColor }} />
+                    <Typography mt={1}>{selectedCity}</Typography>
+                    <Typography variant="h3">{temp}°</Typography>
+                  </CardContent>
+                </Card>
+              )
+            )}
+          </Box>
         </Stack>
-      </Stack>
-    </Container>
+      </Container>
+    </Box>
   );
 }
 
