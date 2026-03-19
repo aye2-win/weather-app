@@ -1,16 +1,46 @@
-# React + Vite
+# Weather App
+Simple React Weather App using Open-Meteo API and Material UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+This is a **Weather App** project.  
+It allows users to enter a city and see the current temperature with a dynamic cloud icon.  
 
-Currently, two official plugins are available:
+Works on **mobile** and **desktop** screens.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What’s Inside
+- Input field to type city names  
+- Search button and Enter key support  
+- Loading spinner while fetching weather  
+- Dynamic cloud icon color based on temperature  
+- Error handling for unsupported cities  
+- Current temperature display  
 
-## React Compiler
+## Built With
+- React (Vite)  
+- Material UI (@mui/material, @mui/icons-material)  
+- JavaScript (ES6+)  
+- Mobile-first responsive design  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Style Guide
 
-## Expanding the ESLint configuration
+- **Mobile width:** 375px  
+- **Desktop width:** 1440px  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Primary Colors
+- **Hot Temperature:** #ff7043  
+- **Cold Temperature:** #42a5f5  
+- **Background:** #f4f6f8  
+
+### Fonts
+- Default system font  
+- Base font size: 14–16px  
+
+## Features
+- Fully responsive layout  
+- Enter city to fetch weather  
+- Loading spinner during fetch  
+- Dynamic cloud icon color (hot/cold)  
+- Error messages for unsupported cities  
+- Works on mobile and desktop  
+
+**Hope you enjoy this project✨**
