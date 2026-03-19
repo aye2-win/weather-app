@@ -5,12 +5,49 @@ function App() {
   const [city, setCity] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [temp, setTemp] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // city → coordinates
   const latLonMap = {
     Yangon: { lat: 16.85, lon: 96.15 },
     Tokyo: { lat: 35.69, lon: 139.69 },
     London: { lat: 51.51, lon: -0.13 },
+  };
+
+  // fetch weather
+  const getWeather = async () => {
+    if (!city.trim()) return;
+
+    const normalizedCity = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+    if (!latLonMap[normalizedCity]) {
+      setError("City not supported");
+      setTemp(null);
+      setSelectedCity("");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+      const { lat, lon } = latLonMap[normalizedCity];
+
+      const res = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+      );
+      const data = await res.json();
+
+      if (!data.current_weather) throw new Error();
+
+      setTemp(data.current_weather.temperature);
+      setSelectedCity(normalizedCity);
+    } catch {
+      setError("Failed to fetch weather");
+      setTemp(null);
+      setSelectedCity("");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
